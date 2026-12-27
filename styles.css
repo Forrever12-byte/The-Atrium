@@ -1,10 +1,10 @@
 /* ============================================================
-   SHEBA CENTRE — BASE STYLES & VARIABLES
+   THE ATRIUM — BASE STYLES & VARIABLES
    ============================================================ */
 
 :root {
     /* Color Palette — warm, elegant, hospitality-inspired */
-    --color-primary: #8B1A1A;        /* Deep burgundy (royal Sheba) */
+    --color-primary: #8B1A1A;
     --color-primary-dark: #6B1313;
     --color-primary-light: #A52A2A;
     --color-gold: #C9A227;           /* Gold accent */
@@ -323,7 +323,7 @@ button { font-family: inherit; cursor: pointer; }
     align-items: center;
     background:
         linear-gradient(135deg, rgba(139, 26, 26, 0.75), rgba(26, 26, 26, 0.65)),
-        url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1920&q=80')
+        url('https://res.cloudinary.com/pnfbjbp5/image/upload/v1798362070/Gemini_Generated_Image_f4e99c98e3c96713_cs1ahf.jpg')
         center/cover no-repeat;
     color: #fff;
     overflow: hidden;
@@ -833,7 +833,7 @@ button { font-family: inherit; cursor: pointer; }
     font-weight: 600;
 }
 
-/* ===== Featured Amber Weddings block ===== */
+/* ===== Featured Creative Studio block ===== */
 .service-feature {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1692,15 +1692,46 @@ button { font-family: inherit; cursor: pointer; }
     box-shadow: var(--shadow-md);
     border: 1px solid var(--color-border);
     position: relative;
-    /* Optional: Add a subtle filter so the map matches your brand colors */
-    filter: grayscale(20%) contrast(90%);
+    background:
+        linear-gradient(rgba(250,247,242,0.78), rgba(250,247,242,0.78)),
+        repeating-linear-gradient(35deg, transparent 0 38px, rgba(139,26,26,0.08) 38px 40px),
+        repeating-linear-gradient(125deg, transparent 0 52px, rgba(201,162,39,0.10) 52px 54px),
+        #faf7f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.contact-map iframe {
-    width: 100%;
-    height: 100%;
+.map-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.92);
+    box-shadow: var(--shadow-md);
+    color: var(--color-dark);
+}
+
+.map-placeholder i {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.map-placeholder strong,
+.map-placeholder span {
     display: block;
-    border: none;
+}
+
+.map-placeholder span {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
 }
 
 /* Responsive adjustment for mobile */

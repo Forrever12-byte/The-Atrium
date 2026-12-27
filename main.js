@@ -1,5 +1,5 @@
 /* ============================================================
-   SHEBA CENTRE — MAIN SCRIPT
+   THE ATRIUM — MAIN SCRIPT
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -141,47 +141,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // --- Network Submission to Formspree ---
+            // --- Portfolio demo submission ---
             submitBtn.disabled = true;
             submitBtn.innerHTML = 'Sending...';
             formNote.textContent = '';
             formNote.className = 'form-note';
 
-            try {
-                const formData = new FormData(bookingForm);
-                
-                const response = await fetch(bookingForm.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                if (response.ok) {
-                    // Success
-                    formNote.textContent = 'Thank you! Your booking request has been sent. We will respond within one business day.';
-                    formNote.className = 'form-note success';
-                    bookingForm.reset();
-                } else {
-                    // Server error (e.g., Formspree is down)
-                    const data = await response.json();
-                    if (data.errors) {
-                        formNote.textContent = data.errors.map(error => error.message).join(", ");
-                    } else {
-                        formNote.textContent = 'Oops! There was a problem submitting your form.';
-                    }
-                    formNote.className = 'form-note error';
-                }
-            } catch (error) {
-                // Network error (e.g., user lost internet connection)
-                formNote.textContent = 'Network error. Please check your connection and try again.';
-                formNote.className = 'form-note error';
-            } finally {
-                // Restore button state regardless of success or failure
+            window.setTimeout(() => {
+                formNote.textContent = 'Demo received. This portfolio form does not send or store bookings.';
+                formNote.className = 'form-note success';
+                bookingForm.reset();
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnText;
-            }
+            }, 500);
         });
     }
 
